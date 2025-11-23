@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Expedientes</h2>
+<a href="{{ url_for('expediente_nuevo') }}">➕ Nuevo</a>
+<table>
+  <thead><tr><th>Número</th><th>Asunto</th><th>Área Actual</th><th>Estado</th><th>Acciones</th></tr></thead>
+  <tbody>
+    {% for e in expedientes %}
+    <tr>
+      <td>{{ e.numero }}</td>
+      <td>{{ e.asunto }}</td>
+      <td>{{ e.area_actual }}</td>
+      <td>{{ e.estado }}</td>
+      <td><a href="{{ url_for('expediente_ver', exp_id=e.id) }}">Ver</a></td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5">No hay expedientes</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

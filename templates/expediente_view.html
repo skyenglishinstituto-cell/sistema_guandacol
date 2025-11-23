@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Expediente {{ exp.numero }}</h2>
+<p><strong>Asunto:</strong> {{ exp.asunto }}</p>
+<p><strong>Área actual:</strong> {{ exp.area_actual }}</p>
+<p><strong>Estado:</strong> {{ exp.estado }}</p>
+
+<h3>Derivar expediente</h3>
+<form method="post">
+  <label>Destino</label>
+  <select name="destino">
+    {% for a in areas %}
+      <option value="{{ a.id }}">{{ a.nombre }}</option>
+    {% endfor %}
+  </select><br>
+  <label>Descripción</label><br>
+  <textarea name="descripcion"></textarea><br>
+  <button type="submit">Derivar</button>
+</form>
+
+<h3>Subir archivo</h3>
+<form method="post" action="{{ url_for('expediente_upload', exp_id=exp.id) }}" enctype="multipart/form-data">
+  <input type="file" name="file"><br><br>
+  <button type="submit">Subir</button>
+</form>
+
+<h3>Movimientos</h3>
+<ul>
+  {% for m in movimientos %}
+    <li>{{ m.fecha_hora }} - De {{ m.area_origen }} a {{ m.area_destino }} - {{ m.descripcion }}</li>
+  {% else %}
+    <li>No hay movimientos</li>
+  {% endfor %}
+</ul>
+
+<h3>Archivos</h3>
+<ul>
+  {% for ar in archivos %}
+    <li><a href="{{ url_for('uploaded_file', filename=ar.nombre_archivo) }}">{{ ar.nombre_archivo }}</a></li>
+  {% else %}
+    <li>No hay archivos</li>
+  {% endfor %}
+</ul>
+
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{% if area %}Editar Área{% else %}Nueva Área{% endif %}</h2>
+<form method="post">
+  <label>Nombre</label><br>
+  <input type="text" name="nombre" value="{{ area.nombre if area else '' }}" required><br><br>
+  <button type="submit">Guardar</button>
+</form>
+{% endblock %}
